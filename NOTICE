@@ -1,0 +1,62 @@
+dictee-locale-mac
+Copyright 2026 The dictee-locale-mac authors
+
+This product's source code is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+The model weights are NOT included in this repository. `dictee-locale setup`
+downloads them from the pinned revisions below and verifies size and SHA-256.
+They remain under their own licenses:
+
+----------------------------------------------------------------------------
+Parakeet TDT 0.6B v3
+Model author: NVIDIA.
+Original model: https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+MLX conversion: MLX community, conversion script by senstella.
+Source: https://huggingface.co/mlx-community/parakeet-tdt-0.6b-v3
+Revision: ed2b7e8c15f9aaa0b5772e2efb986255eaef7e15
+Modifications: none to the distributed weights or vocabulary. The MLX
+conversion is the one published at the source above. No endorsement of this
+project by NVIDIA or by the authors of the conversion is claimed.
+
+----------------------------------------------------------------------------
+Silero VAD
+Authors: Silero Team. Original model: https://github.com/snakers4/silero-vad
+MLX conversion from onnx-community/silero-vad:
+https://huggingface.co/mlx-community/silero-vad
+Revision: 7bc17f22d3c0451bd3a6cd71e759b009271ff49a
+Modifications: none to the distributed weights.
+MIT License of the original Silero project, reproduced below.
+
+MIT License
+
+Copyright (c) 2020-present Silero Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------------
+Benchmark data (benchmark/evidence/)
+Reference transcripts and audio identifiers come from Google FLEURS,
+https://huggingface.co/datasets/google/fleurs, revision
+70bb2e84b976b7e960aa89f1c648e09c59f894dd, licensed CC BY 4.0. No audio is
+stored in this repository. Transformations: conversion to PCM16 mono 16 kHz
+and three explicitly labelled concatenations. Recognised texts in the
+results files are engine outputs, not new ground truth.

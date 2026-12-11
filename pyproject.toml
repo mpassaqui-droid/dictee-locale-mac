@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dictee-locale-mac"
+version = "0.1.0"
+description = "Fully offline dictation for macOS on Apple Silicon: Silero VAD + Parakeet TDT 0.6B v3 on MLX."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+classifiers = [
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+# Versions pinned to the ones measured on 2026-09-24 (see README).
+dependencies = ["mlx==0.32.1", "mlx-audio==0.5.0", "numpy>=2"]
+
+[project.optional-dependencies]
+mic = ["sounddevice==0.5.6"]
+
+[project.scripts]
+dictee-locale = "dictee_locale.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
