@@ -1,0 +1,206 @@
+{
+  "nemotron": {
+    "complete": true,
+    "clips": 36,
+    "scores": {
+      "fr_fr": {
+        "clips": 10,
+        "errors": 33,
+        "words": 306,
+        "wer_pct": 10.78
+      },
+      "en_us": {
+        "clips": 10,
+        "errors": 13,
+        "words": 212,
+        "wer_pct": 6.13
+      },
+      "es_419": {
+        "clips": 10,
+        "errors": 11,
+        "words": 235,
+        "wer_pct": 4.68
+      },
+      "mixed": {
+        "clips": 3,
+        "errors": 12,
+        "words": 136,
+        "wer_pct": 8.82
+      }
+    },
+    "load_seconds": 22.577250416972674,
+    "warmup_seconds": 11.440386167028919,
+    "speech_median_seconds": 3.0870342290145345,
+    "speech_p95_seconds": 5.458366208942607,
+    "speech_rtf": 0.31511965918367735,
+    "mlx_peak_bytes": 965141124,
+    "no_speech_outputs": [
+      {
+        "id": "silence1",
+        "text": ""
+      },
+      {
+        "id": "silence5",
+        "text": ""
+      },
+      {
+        "id": "noise5",
+        "text": ""
+      }
+    ],
+    "token_limits": 0
+  },
+  "qwen": {
+    "complete": true,
+    "clips": 36,
+    "scores": {
+      "fr_fr": {
+        "clips": 10,
+        "errors": 16,
+        "words": 306,
+        "wer_pct": 5.23
+      },
+      "en_us": {
+        "clips": 10,
+        "errors": 7,
+        "words": 212,
+        "wer_pct": 3.3
+      },
+      "es_419": {
+        "clips": 10,
+        "errors": 7,
+        "words": 235,
+        "wer_pct": 2.98
+      },
+      "mixed": {
+        "clips": 3,
+        "errors": 40,
+        "words": 136,
+        "wer_pct": 29.41
+      }
+    },
+    "load_seconds": 10.542967959074304,
+    "warmup_seconds": 4.860685667023063,
+    "speech_median_seconds": 1.9295485205366276,
+    "speech_p95_seconds": 3.851187707972713,
+    "speech_rtf": 0.20459073192392088,
+    "mlx_peak_bytes": 3534465896,
+    "no_speech_outputs": [
+      {
+        "id": "silence1",
+        "text": ""
+      },
+      {
+        "id": "silence5",
+        "text": ""
+      },
+      {
+        "id": "noise5",
+        "text": ""
+      }
+    ],
+    "token_limits": 0
+  },
+  "whisper": {
+    "complete": true,
+    "clips": 36,
+    "scores": {
+      "fr_fr": {
+        "clips": 10,
+        "errors": 29,
+        "words": 306,
+        "wer_pct": 9.48
+      },
+      "en_us": {
+        "clips": 10,
+        "errors": 9,
+        "words": 212,
+        "wer_pct": 4.25
+      },
+      "es_419": {
+        "clips": 10,
+        "errors": 12,
+        "words": 235,
+        "wer_pct": 5.11
+      },
+      "mixed": {
+        "clips": 3,
+        "errors": 45,
+        "words": 136,
+        "wer_pct": 33.09
+      }
+    },
+    "load_seconds": 1.0994228749768808,
+    "warmup_seconds": 6.340883333003148,
+    "speech_median_seconds": 6.066088499967009,
+    "speech_p95_seconds": 7.383647459093481,
+    "speech_rtf": 0.559822955973082,
+    "mlx_peak_bytes": null,
+    "no_speech_outputs": [
+      {
+        "id": "silence1",
+        "text": " Thank you.\n"
+      },
+      {
+        "id": "silence5",
+        "text": " Thank you.\n"
+      },
+      {
+        "id": "noise5",
+        "text": " .\n .\n .\n .\n .\n"
+      }
+    ],
+    "token_limits": 0
+  },
+  "parakeet": {
+    "complete": true,
+    "clips": 36,
+    "scores": {
+      "fr_fr": {
+        "clips": 10,
+        "errors": 17,
+        "words": 306,
+        "wer_pct": 5.56
+      },
+      "en_us": {
+        "clips": 10,
+        "errors": 10,
+        "words": 212,
+        "wer_pct": 4.72
+      },
+      "es_419": {
+        "clips": 10,
+        "errors": 8,
+        "words": 235,
+        "wer_pct": 3.4
+      },
+      "mixed": {
+        "clips": 3,
+        "errors": 44,
+        "words": 136,
+        "wer_pct": 32.35
+      }
+    },
+    "load_seconds": 19.04351470898837,
+    "warmup_seconds": 6.985906415968202,
+    "speech_median_seconds": 0.3920121454866603,
+    "speech_p95_seconds": 1.3364527500234544,
+    "speech_rtf": 0.05021429168526887,
+    "mlx_peak_bytes": 3223320882,
+    "no_speech_outputs": [
+      {
+        "id": "silence1",
+        "text": ""
+      },
+      {
+        "id": "silence5",
+        "text": ""
+      },
+      {
+        "id": "noise5",
+        "text": ""
+      }
+    ],
+    "token_limits": 0
+  }
+}

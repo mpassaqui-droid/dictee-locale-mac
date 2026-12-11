@@ -1,0 +1,29 @@
+[
+  {
+    "name": "nemotron",
+    "repo": "mlx-community/nemotron-3.5-asr-streaming-0.6b-8bit",
+    "revision": "7279359e4481b5e9e185a318bd618e429c6d86cd",
+    "path": "models/nemotron",
+    "download_seconds": 21.075
+  },
+  {
+    "name": "qwen",
+    "repo": "mlx-community/Qwen3-ASR-1.7B-8bit",
+    "revision": "a8379a2e2f9e313c9292cdf1af4055ab56d50d55",
+    "path": "models/qwen",
+    "download_seconds": 64.366
+  },
+  {
+    "name": "whisper",
+    "repo": "ggerganov/whisper.cpp",
+    "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+    "path": "models/whisper/ggml-large-v3-turbo-q5_0.bin"
+  },
+  {
+    "name": "parakeet",
+    "repo": "mlx-community/parakeet-tdt-0.6b-v3",
+    "revision": "ed2b7e8c15f9aaa0b5772e2efb986255eaef7e15",
+    "path": "models/parakeet",
+    "download_seconds": 65.37704729207326
+  }
+]
