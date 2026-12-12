@@ -81,6 +81,26 @@ print(result.text, result.timings_ms)
   thread exited; compilation is disabled before loading. `tests/test_native.py`
   covers this with the real models.
 
+### Quechua and Aymara (optional)
+
+Parakeet v3 does not cover Andean languages. An optional second engine runs
+Meta Omnilingual ASR CTC 300M v2 (Apache-2.0, ONNX through `sherpa-onnx`, CPU):
+
+```sh
+.venv/bin/pip install -e '.[andean]'
+.venv/bin/dictee-locale setup --andean      # 1.30 GB more, verified SHA-256
+dictee-locale transcribe rimay.m4a --language quz
+```
+
+`--language` takes one of the 38 Quechua codes in Meta's list (`quz`, `quy`,
+`qxp`, `qug`...) or Aymara `ayr`. The model does not use the code; it selects
+the engine. Without `--language`, nothing changes and the extra package is not
+imported. Measured on 12 December 2026: 18.1 % CER (61.4 % WER) on Ecuadorian
+Kichwa, 9.6 % CER on short Southern Quechua phrases, 1.87 GB of memory. Usable
+for drafts, not yet for comfortable dictation. Details in
+[`benchmark/andean/`](benchmark/andean/README.md) and
+[`docs/etat-de-l-art.md`](docs/etat-de-l-art.md).
+
 ## Measured results (24 September 2026)
 
 These figures come from the validation run of 24 September 2026, on the
