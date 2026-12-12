@@ -28,19 +28,30 @@ def _print(t: Transcript, as_json: bool) -> None:
         print(f"warning: transcript is in {t.script} script, outside the declared languages", file=sys.stderr)
 
 
+def _extras(a) -> tuple[str, ...]:
+    return ("andean",) if getattr(a, "andean", False) else ()
+
+
 def cmd_setup(a) -> int:
-    models.install(a.models)
+    models.install(a.models, extras=_extras(a))
     return 0
 
 
 def cmd_status(a) -> int:
-    st = models.status(a.models, deep=a.verify)
+    st = models.status(a.models, deep=a.verify, extras=_extras(a))
     root = Path(a.models) if a.models else models.default_root()
     print(json.dumps({"models_root": str(root), **st}))
     return 0 if all(st.values()) else 1
 
 
 def _engine(a) -> Engine:
+    if a.language:
+        # Imported here so the default path never loads the optional engine.
+        from .omnilingual import OmnilingualEngine, is_andean
+        if not is_andean(a.language):
+            raise DictationError("--language selects the optional Andean engine and takes a Quechua or "
+                                 "Aymara code (quz, quy, qxp, ayr...). For fr, en or es use --languages.")
+        return OmnilingualEngine(a.models, language=a.language, verbose=a.verbose)
     langs = [x for x in (a.languages or "").split(",") if x]
     return Engine(a.models, languages=langs, verbose=a.verbose)
 
@@ -93,9 +104,13 @@ def main(argv: list[str] | None = None) -> int:
                                     "~/Library/Application Support/dictee-locale/models)")
     p.add_argument("-v", "--verbose", action="store_true", help="print timings to stdout")
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("setup", help="download and verify the pinned models (about 2.51 GB)").set_defaults(fn=cmd_setup)
+    andean = "also the optional Quechua and Aymara model (Omnilingual ASR CTC 300M v2, 1.30 GB)"
+    s = sub.add_parser("setup", help="download and verify the pinned models (about 2.51 GB)")
+    s.add_argument("--andean", action="store_true", help=andean)
+    s.set_defaults(fn=cmd_setup)
     s = sub.add_parser("status", help="check that the models are installed")
     s.add_argument("--verify", action="store_true", help="re-hash every file (slow)")
+    s.add_argument("--andean", action="store_true", help=andean)
     s.set_defaults(fn=cmd_status)
     for name, fn, hlp in [("transcribe", cmd_transcribe, "transcribe an audio file"),
                           ("listen", cmd_listen, "dictate from the microphone, Enter to start and stop")]:
@@ -103,6 +118,8 @@ def main(argv: list[str] | None = None) -> int:
         if name == "transcribe":
             c.add_argument("file")
         c.add_argument("--languages", help="comma separated codes, e.g. fr,en,es: flags output in another script")
+        c.add_argument("--language", help="Quechua or Aymara code (quz, quy, qxp, ayr...): uses the optional "
+                                          "Andean engine, see `setup --andean`")
         c.add_argument("--json", action="store_true", help="JSON output with timings")
         c.set_defaults(fn=fn)
     a = p.parse_args(argv)

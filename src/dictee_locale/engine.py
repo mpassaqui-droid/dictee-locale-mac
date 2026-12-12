@@ -186,11 +186,24 @@ class Engine:
             self._check_model(self.asr_path)
             if self._asr is None:
                 self._wire_memory()
-                self._asr = load_parakeet(self.asr_path)
+                self._asr = self._load_asr()
+
+    def _load_asr(self):
+        return load_parakeet(self.asr_path)
+
+    def _recognise(self, audio, segments) -> str:  # noqa: ARG002
+        # Attention spans 30 s at most, even for a 5 min take. MLX Audio
+        # stitches words back together in the overlap.
+        out = self._asr.generate(to_mlx(audio), stream=False, verbose=False,
+                                 chunk_duration=CHUNK_S, overlap_duration=OVERLAP_S)
+        return getattr(out, "text", None)
 
     def _has_speech(self, audio) -> bool:
-        # The VAD is a gate. It does not cut the audio: word edges and pauses
-        # stay exactly as in the file given to Parakeet.
+        return bool(self._speech_segments(audio))
+
+    def _speech_segments(self, audio) -> list:
+        # For Parakeet the VAD is a gate. It does not cut the audio: word edges
+        # and pauses stay exactly as in the file given to the recogniser.
         segments = self._vad.get_speech_timestamps(
             audio, sample_rate=SAMPLE_RATE, threshold=0.5,
             min_speech_duration_ms=100, min_silence_duration_ms=100,
@@ -204,7 +217,7 @@ class Engine:
                     or not isinstance(s.get("end"), (int, float))
                     or not 0 <= s["start"] < s["end"] <= len(audio)):
                 raise ValueError("invalid VAD segment")
-        return bool(segments)
+        return segments
 
     def transcribe(self, wav_path) -> Transcript:
         """PCM16 mono 16 kHz WAV to text. Empty text only when no speech was found.
@@ -234,14 +247,11 @@ class Engine:
             if not len(audio):
                 return result
             timed("load", self._prepare, vad_only=True)
-            if not timed("vad", self._has_speech, audio):
+            segments = timed("vad", self._speech_segments, audio)
+            if not segments:
                 return result
             timed("load", self._prepare)
-            # Attention spans 30 s at most, even for a 5 min take. MLX Audio
-            # stitches words back together in the overlap.
-            out = timed("asr", self._asr.generate, to_mlx(audio), stream=False, verbose=False,
-                        chunk_duration=CHUNK_S, overlap_duration=OVERLAP_S)
-            text = getattr(out, "text", None)
+            text = timed("asr", self._recognise, audio, segments)
             if not isinstance(text, str) or not text.strip():
                 raise DictationError("Speech was detected but no text was recognised. Try again.")
             self._last_use = time.monotonic()

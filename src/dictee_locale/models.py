@@ -75,7 +75,22 @@ SILERO = Model(
     ),
 )
 
+# Optional, for Quechua and Aymara: Meta Omnilingual ASR CTC 300M v2 (Apache-2.0),
+# exported to ONNX by the sherpa-onnx project. Only installed with `setup --andean`.
+OMNILINGUAL = Model(
+    id="omnilingual",
+    repo="csukuangfj2/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-2026-02-05",
+    revision="18ae67358a39b25a7305322332750650b6407d3f",
+    license="Apache-2.0",
+    files=(
+        ModelFile("LICENSE", "a70a523bafbb595c2844104feb313d204904dac91c3d186c05f22a10a71c7a94", 581),
+        ModelFile("model.onnx", "32432a0afa53180d08553de33baec1a36a43141bded193a26bcf2bed0bcd9c13", 1304579963),
+        ModelFile("tokens.txt", "7d99997ef207ff14c2cfe825f2aa037528ea250113cc3c6392bfe49326884ba6", 90630),
+    ),
+)
+
 MODELS = (PARAKEET, SILERO)
+OPTIONAL = {"andean": (OMNILINGUAL,)}
 
 
 def default_root() -> Path:
@@ -113,10 +128,11 @@ def file_ok(path: Path, f: ModelFile, deep: bool = True) -> bool:
     return not deep or sha256_file(path) == f.sha256
 
 
-def status(root: Path | None = None, deep: bool = False) -> dict[str, bool]:
+def status(root: Path | None = None, deep: bool = False, extras: tuple[str, ...] = ()) -> dict[str, bool]:
     """Whether every pinned file is present. `deep=True` also re-hashes."""
     root = Path(root) if root else default_root()
-    return {m.id: all(file_ok(root / m.folder / f.name, f, deep) for f in m.files) for m in MODELS}
+    wanted = MODELS + tuple(m for e in extras for m in OPTIONAL[e])
+    return {m.id: all(file_ok(root / m.folder / f.name, f, deep) for f in m.files) for m in wanted}
 
 
 def download(url: str, dest: Path, sha256: str, size: int,
@@ -164,12 +180,13 @@ def download(url: str, dest: Path, sha256: str, size: int,
     raise ModelError(f"Could not download {dest.name}: {type(last_error).__name__}")
 
 
-def install(root: Path | None = None, out: Callable[[str], None] = print) -> Path:
+def install(root: Path | None = None, out: Callable[[str], None] = print,
+            extras: tuple[str, ...] = ()) -> Path:
     """Downloads missing or corrupt files. Valid files are kept as they are."""
     root = Path(root) if root else default_root()
     root.mkdir(parents=True, exist_ok=True)
     todo = []
-    for m in MODELS:
+    for m in MODELS + tuple(m for e in extras for m in OPTIONAL[e]):
         for f in m.files:
             target = _safe_target(root, m, f)
             if not file_ok(target, f):
